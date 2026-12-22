@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spot the Hallucination</title>
+<meta name="claude:search" content="An interactive editorial review exercise. Learners compare five AI-generated workplace drafts with their source documents, flag unsupported claims, identify missing information or approve the draft, then get explanatory feedback and a results checklist. White page, serif type and blue proofreading marks.">
+<meta name="description" content="A short practice exercise in verifying AI-generated workplace communications: decide whether someone could safely act on a summary.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="stage" id="stage">
+
+  <!-- Intro -->
+  <section class="screen intro" id="intro" aria-labelledby="intro-title">
+    <header class="bar">
+      <h1 class="brand"><svg class="brand-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15.6 4.4l4 4L8.2 19.8 3.5 20.5l.7-4.7z"/><path d="M13.4 6.6l4 4"/><path d="M12.5 20.5h8"/></svg>Spot the Hallucination</h1>
+    </header>
+    <div class="intro-cols">
+    <div class="intro-body">
+      <div class="intro-text">
+      <p class="kicker">A practice exercise in verifying AI-generated workplace messages</p>
+      <h2 id="intro-title" class="hero" tabindex="-1">AI wrote it.<br> You’re <em>accountable</em><br> for it.</h2>
+      <p class="sub">Five drafts. Five decisions. Could someone safely act on each summary, or does it say something its source doesn’t?</p>
+      <button class="btn primary" id="start" type="button">Start reviewing</button>
+      </div>
+      <img class="hero-art" src="assets/img/ready-to-publish.webp" width="640" height="686" alt="">
+    </div>
+    <section class="intro-marks" aria-labelledby="marks-h">
+      <h2 id="marks-h" class="marks-h">Three possible decisions</h2>
+      <ol class="marks-list">
+        <li class="mark-row"><span class="num" aria-hidden="true">1</span><span class="mark-body"><span class="mark-demo strike" aria-hidden="true">must be done by Friday</span><span class="mark-text">Flag an unsupported claim in the draft</span></span></li>
+        <li class="mark-row"><span class="num" aria-hidden="true">2</span><span class="mark-body"><span class="mark-demo" aria-hidden="true">Book it <span class="caret-in">‸</span> then send receipts</span><span class="mark-text">Identify missing information: select the source sentence the draft left out</span></span></li>
+        <li class="mark-row"><span class="num" aria-hidden="true">3</span><span class="mark-body"><span class="mark-demo stet" aria-hidden="true">stet</span><span class="mark-text">Approve as written, when the draft is accurate (editors mark this “stet”)</span></span></li>
+      </ol>
+    </section>
+    </div>
+  </section>
+
+  <!-- Review and feedback -->
+  <section class="screen review" id="review" hidden aria-labelledby="review-brand">
+    <header class="bar">
+      <h1 class="brand" id="review-brand"><svg class="brand-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15.6 4.4l4 4L8.2 19.8 3.5 20.5l.7-4.7z"/><path d="M13.4 6.6l4 4"/><path d="M12.5 20.5h8"/></svg>Spot the Hallucination</h1>
+      <div class="bar-right">
+        <button class="btn link small" id="about" type="button">About<span class="about-more"> this activity</span></button>
+        <p class="progress"><span id="progress-label">Review 1 of 5</span><span class="ticks" id="ticks" aria-hidden="true"></span></p>
+      </div>
+    </header>
+
+    <div class="task">
+      <h2 id="review-title" class="task-brief" tabindex="-1"></h2>
+      <p class="task-how" id="task-how">Compare the draft with its source. Flag an unsupported claim, identify missing information, or approve the draft as written.</p>
+    </div>
+
+    <div class="cols">
+      <section class="doc source" aria-labelledby="source-h">
+        <h3 id="source-h" class="col-h">Original source <span id="source-title" class="col-sub"></span></h3>
+        <p class="doc-hint" id="source-hint">Missing from the draft? Select that source sentence.</p>
+        <div class="doc-text" id="source-text" role="group" aria-labelledby="source-h" aria-describedby="source-hint"></div>
+      </section>
+
+      <section class="doc draft" aria-labelledby="draft-h">
+        <h3 id="draft-h" class="col-h">AI-generated draft <span id="draft-channel" class="col-sub"></span></h3>
+        <p class="doc-hint" id="draft-hint">Not supported by the source? Select that phrase.</p>
+        <div class="doc-text" id="draft-text" role="group" aria-labelledby="draft-h" aria-describedby="draft-hint"></div>
+      </section>
+
+      <section class="margin" aria-labelledby="margin-h">
+        <div id="margin-review">
+          <h3 id="margin-h" class="margin-h">Your decision</h3>
+          <p class="tally" id="tally">No marks yet.</p>
+        </div>
+        <div id="margin-feedback" hidden>
+          <h3 id="verdict" class="verdict" tabindex="-1"></h3>
+          <p class="type-label" id="type-label"></p>
+          <p class="reveal" id="reveal" hidden></p>
+          <div id="your-marks" class="your-marks"></div>
+          <h4 id="wording-h">The wording</h4>
+          <p id="wording"></p>
+          <h4>If someone acted on this summary</h4>
+          <p id="impact"></p>
+          <div id="repair-wrap">
+            <h4>Repair</h4>
+            <p id="repair" class="repair"></p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <footer class="actions" id="actions-review">
+      <p class="scroll-cue" id="scroll-cue" aria-hidden="true" hidden>Scroll for more <span class="cue-arrow">↓</span></p>
+      <button class="btn" id="clear" type="button" aria-describedby="tally">Clear marks</button>
+      <div class="right">
+        <button class="btn" id="approve" type="button" aria-describedby="tally">Approve as written</button>
+        <button class="btn primary" id="submit" type="button" aria-describedby="tally">Submit marks</button>
+      </div>
+    </footer>
+    <footer class="actions" id="actions-feedback" hidden>
+      <p class="score-line" id="score-line"></p>
+      <button class="btn primary" id="next" type="button">Next review</button>
+    </footer>
+    <p class="sr" id="status" role="status"></p>
+  </section>
+
+  <!-- Results -->
+  <section class="screen results" id="results" hidden aria-labelledby="results-brand">
+    <header class="bar">
+      <h1 class="brand" id="results-brand"><svg class="brand-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15.6 4.4l4 4L8.2 19.8 3.5 20.5l.7-4.7z"/><path d="M13.4 6.6l4 4"/><path d="M12.5 20.5h8"/></svg>Spot the Hallucination</h1>
+      <div class="bar-right">
+        <button class="btn link small" id="about-results" type="button">About<span class="about-more"> this activity</span></button>
+        <p class="progress">Complete</p>
+      </div>
+    </header>
+    <div class="results-cols">
+      <div class="results-main">
+        <h2 id="results-title" tabindex="-1"></h2>
+        <p class="results-sub">A practice round, not a verdict on your skills.</p>
+        <ol class="breakdown" id="breakdown"></ol>
+      </div>
+      <section class="checklist" aria-labelledby="checklist-h">
+        <h3 id="checklist-h">Check the FACTS before you approve</h3>
+        <ul id="checklist" class="facts"></ul>
+        <p class="take-back"><span class="take-back-label">Before you pass along the next AI summary, ask:</span>What might someone do differently if they read only the summary?</p>
+        <div class="results-actions">
+          <button class="btn primary" id="retry" type="button">Review again</button>
+        </div>
+      </section>
+    </div>
+  </section>
+
+</div>
+<script src="scenarios.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
