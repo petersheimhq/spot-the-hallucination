@@ -56,7 +56,18 @@
     if (id !== "intro") state.screen = id;
     window.scrollTo(0, 0);
   }
-  function focusEl(node) { if (node) node.focus(); }
+  // Focus without scrolling. A plain focus() inside an embed also scrolls the
+  // website around it, which made the whole page jump on every new screen.
+  function focusEl(node) {
+    if (!node) return;
+    node.focus({ preventScroll: true });
+    // Phones scroll inside the activity, so bring the verdict into view there.
+    if (node.id === "verdict") {
+      var bar = document.querySelector("#review .bar").offsetHeight;
+      var y = node.getBoundingClientRect().top + window.scrollY - bar - 16;
+      window.scrollTo(0, Math.max(0, y));
+    }
+  }
   function plural(n, one, many) { return n + " " + (n === 1 ? one : many); }
   function setDisabled(btn, off) { btn.setAttribute("aria-disabled", String(!!off)); }
   function isDisabled(btn) { return btn.getAttribute("aria-disabled") === "true"; }
@@ -365,8 +376,37 @@
   }
   window.addEventListener("scroll", function () { if (window.scrollY > 24) hideCue(); }, { passive: true });
 
+  /* ---------- Full screen ----------
+     Uses the browser's own full screen when the page around the activity
+     allows it. If it doesn't, the start screen's button opens the activity
+     in its own tab instead, and the review button stays hidden so nobody
+     loses their place. */
+  var canFill = !!(document.fullscreenEnabled || document.webkitFullscreenEnabled);
+  var embedded = window.self !== window.top;
+  function isFull() { return !!(document.fullscreenElement || document.webkitFullscreenElement); }
+  function toggleFull() {
+    if (!canFill) { window.open(location.href.split("#")[0], "_blank", "noopener"); return; }
+    var root = document.documentElement;
+    if (isFull()) (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+    else (root.requestFullscreen || root.webkitRequestFullscreen).call(root);
+  }
+  function labelFull() {
+    var on = isFull();
+    [$("full"), $("full-review"), $("full-results")].forEach(function (b) {
+      b.querySelector(".full-label").textContent = on ? "Exit full screen" : "Full screen";
+    });
+  }
+  function setUpFull() {
+    $("full").hidden = !canFill && !embedded;
+    $("full-review").hidden = $("full-results").hidden = !canFill;
+    ["full", "full-review", "full-results"].forEach(function (id) { $(id).addEventListener("click", toggleFull); });
+    document.addEventListener("fullscreenchange", labelFull);
+    document.addEventListener("webkitfullscreenchange", labelFull);
+  }
+
   /* ---------- Wire up ---------- */
   state = freshState();
+  setUpFull();
   $("start").addEventListener("click", startOrResume);
   $("about").addEventListener("click", openIntro);
   $("about-results").addEventListener("click", openIntro);

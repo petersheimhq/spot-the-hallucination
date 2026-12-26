@@ -22,7 +22,10 @@
       <p class="kicker">A practice exercise in verifying AI-generated workplace messages</p>
       <h2 id="intro-title" class="hero" tabindex="-1">AI wrote it.<br> You’re <em>accountable</em><br> for it.</h2>
       <p class="sub">Five drafts. Five decisions. Could someone safely act on each summary, or does it say something its source doesn’t?</p>
-      <button class="btn primary" id="start" type="button">Start reviewing</button>
+      <div class="intro-actions">
+        <button class="btn primary" id="start" type="button">Start reviewing</button>
+        <button class="btn full" id="full" type="button"><svg class="full-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span class="full-label">Full screen</span></button>
+      </div>
       </div>
       <img class="hero-art" src="assets/img/ready-to-publish.webp" width="640" height="686" alt="">
     </div>
@@ -42,6 +45,7 @@
     <header class="bar">
       <h1 class="brand" id="review-brand"><svg class="brand-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15.6 4.4l4 4L8.2 19.8 3.5 20.5l.7-4.7z"/><path d="M13.4 6.6l4 4"/><path d="M12.5 20.5h8"/></svg>Spot the Hallucination</h1>
       <div class="bar-right">
+        <button class="btn link small full" id="full-review" type="button"><svg class="full-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span class="full-label">Full screen</span></button>
         <button class="btn link small" id="about" type="button">About<span class="about-more"> this activity</span></button>
         <p class="progress"><span id="progress-label">Review 1 of 5</span><span class="ticks" id="ticks" aria-hidden="true"></span></p>
       </div>
@@ -107,6 +111,7 @@
     <header class="bar">
       <h1 class="brand" id="results-brand"><svg class="brand-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15.6 4.4l4 4L8.2 19.8 3.5 20.5l.7-4.7z"/><path d="M13.4 6.6l4 4"/><path d="M12.5 20.5h8"/></svg>Spot the Hallucination</h1>
       <div class="bar-right">
+        <button class="btn link small full" id="full-results" type="button"><svg class="full-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span class="full-label">Full screen</span></button>
         <button class="btn link small" id="about-results" type="button">About<span class="about-more"> this activity</span></button>
         <p class="progress">Complete</p>
       </div>

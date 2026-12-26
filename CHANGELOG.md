@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.2 — 2026-12-26
+From JD's walkthrough of the website preview.
+- New "Full screen" button on the intro, the reviews and the results (computers). Where the page that holds the activity doesn't allow full screen, the intro button opens the activity in its own tab instead.
+- Fixed the small jump between screens. The footer never changed size: moving the keyboard focus to each new heading made the page around the activity scroll by up to 24 px. Focus now moves without scrolling. On phones the verdict still scrolls into view inside the activity.
+
 ## 0.3.1 — 2026-12-21
 - Reviews run easiest to hardest instead of FACTS order (JD): Data-literacy course (A), Finance system outage (S), Benefits enrollment (F), Supplier agreement (T), Course reimbursement (C). The accurate draft is second again; the letters tie each review to the FACTS checklist, which stays in F-A-C-T-S order.
 
